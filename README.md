@@ -2,7 +2,7 @@
 
 Two polygons can have overlapping bounding boxes and still miss each other. This demo draws the outlines so you can see the gap.
 
-[Collision notes and code example](https://siempre-2004.github.io/projects/mini-games.html#collision)
+[Move the diamonds in your browser](https://siempre-2004.github.io/projects/mini-games.html). Start with B where it is. The boxes already overlap. Slide B left until the separating axis test agrees.
 
 ## Start with squares
 
