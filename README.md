@@ -1,41 +1,23 @@
-# 🧮 Polygon Collision Simulation (C++ / Raylib)
+# Polygon collisions in C++ and raylib
 
-A real-time **polygon collision detection and animation system** built in **C++** using **Raylib**.  
-This project demonstrates **convex polygon collisions** with **animation**, **dynamic scaling**, and **interactive control** (pause, resume, etc).
+Two polygons can have overlapping bounding boxes and still miss each other. This demo draws the outlines so you can see the gap.
 
----
+[Collision notes and code example](https://siempre-2004.github.io/projects/mini-games.html#collision)
 
-## 🎮 Overview
+## Start with squares
 
-This program simulates multiple moving polygons that bounce within a window,  
-detect collisions using the **Separating Axis Theorem (SAT)**,  
-and trigger animations when collisions occur.
+Open [playground.sln](playground.sln) in Visual Studio 2022 with Desktop development with C++. Choose **Debug / x64** and press F5. The raylib headers and library are in `vendor/raylib/`.
 
-Each polygon:
-- Moves and rotates independently  
-- Detects overlaps with other polygons  
-- Reacts to collisions with color and scaling animations  
-- Bounces off window borders dynamically  
-
----
-
-## ⚙️ Features
-
-✅ **Convex Polygon Collision Detection (SAT)**  
-✅ **Dynamic Animation System** — scale and rotation over time  
-✅ **Randomized Shape Generation** (4–12 sides)  
-✅ **Real-Time Raylib Rendering**  
-✅ **Pause / Resume Control** (`SPACE` key)  
-✅ **Object-Oriented Structure** — clean separation of logic (collision, animation, entity, application)
-
----
-
-## 🧠 Core Logic
-
-### 🟪 `collision.cpp`
-Implements **Separating Axis Theorem** (SAT) to detect intersections between convex polygons:
+The demo starts with a mix of shapes. For a simpler test, [fork the project](https://github.com/siempre-2004/PolyCollision_VisualStudio/fork) and find this line in [Application::Init](playground/src/application.cpp).
 
 ```cpp
-bool overlap(const Polygon& polygon1, const Polygon& polygon2);
-bool is_separated(const Vector2* v1, int c1, const Vector2* v2, int c2, Vector2 axis);
+int numSides = rand() % 8 + 4;
+```
 
+Replace it with `int numSides = 4;` and rebuild. Every polygon now has four sides instead of a random count from 4 to 11. Try three next.
+
+## Where the test happens
+
+Set a breakpoint in [is_separated](playground/src/collision.cpp). It projects both polygons onto one axis and compares the intervals. A single gap rules out a collision. For convex polygons, testing the edge normals of both shapes is enough.
+
+[application.cpp](playground/src/application.cpp) handles the response. Space controls the scale animation, so use the debugger to stop the whole simulation.
