@@ -1,8 +1,10 @@
 # Polygon collisions in C++ and raylib
 
-Two polygons can have overlapping bounding boxes and still miss each other. This demo draws the outlines so you can see the gap.
+[![The dashed boxes overlap but there is a gap between the diamonds](https://raw.githubusercontent.com/siempre-2004/siempre-2004.github.io/main/assets/projects/collision-study.png)](https://siempre-2004.github.io/projects/mini-games.html)
 
-[Move the diamonds in your browser](https://siempre-2004.github.io/projects/mini-games.html). Start with B where it is. The boxes already overlap. Slide B left until the separating axis test agrees.
+[Move B in your browser](https://siempre-2004.github.io/projects/mini-games.html). The dashed boxes already overlap. Slide B left until the two diamonds touch.
+
+The browser example uses two diamonds to compare axis-aligned bounding boxes (AABB) with the separating axis theorem (SAT). The C++ project below runs the polygon test on a moving group of shapes.
 
 ## Start with squares
 
